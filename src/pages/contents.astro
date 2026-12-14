@@ -3,12 +3,12 @@
 import Layout from '../layouts/Layout.astro';
 
 const articles = [
-	{ genre: '短編', title: 'ここに短編のタイトル', number: '01', date: '2026.11.01', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ genre: 'ミステリー', title: 'ここにミステリーのタイトル', number: '02', date: '2026.10.25', path: 'sample2', thumbnail: '/images/sample-thumbnail02.jpg' },
-	{ genre: '記事', title: 'ここに記事のタイトル', number: '03', date: '2026.10.20', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ genre: '短編', title: 'ここに短編のタイトル', number: '04', date: '2026.10.15', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ genre: 'ミステリー', title: 'ここにミステリーのタイトル', number: '05', date: '2026.10.10', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ genre: '記事', title: 'ここに記事のタイトル', number: '06', date: '2026.10.05', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここに短編のタイトル', number: '01', date: '2026.11.01', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここにミステリーのタイトル', number: '02', date: '2026.10.25', path: 'sample2', thumbnail: '/images/sample-thumbnail02.jpg' },
+	{ title: 'ここに記事のタイトル', number: '03', date: '2026.10.20', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここに短編のタイトル', number: '04', date: '2026.10.15', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここにミステリーのタイトル', number: '05', date: '2026.10.10', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここに記事のタイトル', number: '06', date: '2026.10.05', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
 ];
 
 ---
@@ -17,15 +17,8 @@ const articles = [
 	<section class="page-heading">
 		<p class="section-label">CONTENTS</p>
 		<h1>コンテンツ一覧</h1>
-		<p class="description">短編・ミステリー・記事</p>
+		<p class="description">これまでに制作したコンテンツ</p>
 	</section>
-
-	<nav class="category-nav">
-	<a href="/contents" data-genre="ALL" class="active">ALL</a>
-	<a href="/contents?genre=短編" data-genre="短編">短編</a>
-	<a href="/contents?genre=ミステリー" data-genre="ミステリー">ミステリー</a>
-	<a href="/contents?genre=記事" data-genre="記事">記事</a>
-    </nav>
 
 	<section class="article-grid">
 	{articles.map((article) => (
@@ -33,7 +26,6 @@ const articles = [
 			<div class="thumbnail">
 	<img src={article.thumbnail} alt={article.title} />
 </div>
-			<p class="genre">{article.genre}</p>
 			<h2>{article.title}</h2>
 			<time>{article.date}</time>
 		</a>
@@ -66,25 +58,6 @@ const articles = [
 		margin: 0;
 		color: #a5afab;
 		font-size: 0.9rem;
-	}
-
-	.category-nav {
-		display: flex;
-		gap: 2rem;
-		padding: 1.5rem 0;
-		border-bottom: 1px solid #303b38;
-	}
-
-	.category-nav a {
-		color: #a5afab;
-		font-size: 0.9rem;
-		text-decoration: none;
-		transition: color 0.2s;
-	}
-
-	.category-nav a:hover,
-	.category-nav a.active {
-		color: #65c9b5;
 	}
 
 	.article-grid {
@@ -122,13 +95,6 @@ const articles = [
 		background: #263630;
 	}
 
-	.genre {
-		margin: 0.8rem 0 0.2rem;
-		color: #65c9b5;
-		font-size: 0.75rem;
-		letter-spacing: 0.08em;
-	}
-
 	.article-card h2 {
 		margin: 0;
 		font-size: 1rem;
@@ -149,15 +115,6 @@ const articles = [
 
 		.page-heading h1 {
 			font-size: 1.7rem;
-		}
-
-		.category-nav {
-			gap: 1.2rem;
-			overflow-x: auto;
-		}
-
-		.category-nav a {
-			white-space: nowrap;
 		}
 
 		.article-grid {
@@ -200,24 +157,14 @@ const articles = [
 }
 </style>
 <script>
-	const categoryLinks = document.querySelectorAll('.category-nav a');
 	const articleCards = Array.from(document.querySelectorAll('.article-card'));
 	const pagination = document.querySelector('#pagination');
 
 	const perPage = 12;
-	let selectedGenre = new URLSearchParams(window.location.search).get('genre') ?? 'ALL';
 	let currentPage = 1;
 
-	function getFilteredCards() {
-		return articleCards.filter((card) => {
-			const genre = card.getAttribute('data-genre');
-			return selectedGenre === 'ALL' || genre === selectedGenre;
-		});
-	}
-
 	function showArticles() {
-		const filteredCards = getFilteredCards();
-		const totalPages = Math.ceil(filteredCards.length / perPage);
+		const totalPages = Math.ceil(articleCards.length / perPage);
 
 		if (totalPages > 0 && currentPage > totalPages) {
 			currentPage = totalPages;
@@ -230,15 +177,8 @@ const articles = [
 			(card as HTMLElement).style.display = 'none';
 		});
 
-		filteredCards.slice(start, end).forEach((card) => {
+		articleCards.slice(start, end).forEach((card) => {
 			(card as HTMLElement).style.display = '';
-		});
-
-		categoryLinks.forEach((link) => {
-			link.classList.toggle(
-				'active',
-				link.getAttribute('data-genre') === selectedGenre
-			);
 		});
 
 		showPagination(totalPages);
@@ -283,28 +223,6 @@ const articles = [
 			pagination.appendChild(next);
 		}
 	}
-
-	categoryLinks.forEach((link) => {
-		link.addEventListener('click', (event) => {
-			event.preventDefault();
-
-			selectedGenre = link.getAttribute('data-genre') ?? 'ALL';
-			currentPage = 1;
-
-			const url = selectedGenre === 'ALL'
-				? '/contents'
-				: `/contents?genre=${encodeURIComponent(selectedGenre)}`;
-
-			history.pushState({}, '', url);
-			showArticles();
-		});
-	});
-
-	window.addEventListener('popstate', () => {
-		selectedGenre = new URLSearchParams(window.location.search).get('genre') ?? 'ALL';
-		currentPage = 1;
-		showArticles();
-	});
 
 	showArticles();
 </script>
