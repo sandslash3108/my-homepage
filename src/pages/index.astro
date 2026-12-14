@@ -3,12 +3,12 @@
 import Layout from '../layouts/Layout.astro';
 
 const articles = [
-	{ genre: '短編', title: 'ここに短編のタイトル', number: '01', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ genre: 'ミステリー', title: 'ここにミステリーのタイトル', number: '02', path: 'sample2', thumbnail: '/images/sample-thumbnail02.jpg' },
-	{ genre: '記事', title: 'ここに記事のタイトル', number: '03', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ genre: '短編', title: 'ここに短編のタイトル', number: '04', path: 'sample', thumbnail: '/images/sample-thumbnail02.jpg' },
-	{ genre: 'ミステリー', title: 'ここにミステリーのタイトル', number: '05', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ genre: '記事', title: 'ここに記事のタイトル', number: '06', path: 'sample', thumbnail: '/images/sample-thumbnail02.jpg' },
+	{ title: 'ここに短編のタイトル', number: '01', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここにミステリーのタイトル', number: '02', path: 'sample2', thumbnail: '/images/sample-thumbnail02.jpg' },
+	{ title: 'ここに記事のタイトル', number: '03', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここに短編のタイトル', number: '04', path: 'sample', thumbnail: '/images/sample-thumbnail02.jpg' },
+	{ title: 'ここにミステリーのタイトル', number: '05', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
+	{ title: 'ここに記事のタイトル', number: '06', path: 'sample', thumbnail: '/images/sample-thumbnail02.jpg' },
 ];
 const newsList = [
 	{ title: 'サイトを公開しました。', date: '2026.11.01', datetime: '2026-11-01', path: 'sample' },
@@ -40,7 +40,6 @@ const newsList = [
 			<div class="thumbnail">
 				<img src={article.thumbnail} alt={article.title} />
 			</div>
-			<p class="genre">{article.genre}</p>
 			<h3>{article.title}</h3>
 		</a>
 	))}
@@ -148,13 +147,6 @@ const newsList = [
 .article-card:hover .thumbnail img {
 	transform: scale(1.03);
 }
-
-	.genre {
-		margin: 0.8rem 0 0.2rem;
-		color: #65c9b5;
-		font-size: 0.75rem;
-		letter-spacing: 0.08em;
-	}
 
 	.article-card h3 {
 		margin: 0;
