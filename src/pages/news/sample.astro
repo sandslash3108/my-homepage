@@ -93,31 +93,6 @@ const article = {
 
 		</article>
 	</div>
-
-	<section class="related">
-	<div class="related-heading">
-		<p>RELATED NEWS</p>
-		<h2>関連するお知らせ</h2>
-	</div>
-
-	<div class="related-list">
-		<a href="/news/sample" class="related-card">
-			<div class="related-thumbnail">
-				<img src="/images/sample-thumbnail02.jpg" alt="関連記事のサムネイル" />
-			</div>
-			<p>NEWS</p>
-			<h3>次のお知らせのタイトル</h3>
-		</a>
-
-		<a href="/news/sample" class="related-card">
-			<div class="related-thumbnail">
-				<img src="/images/sample-thumbnail03.jpg" alt="関連記事のサムネイル" />
-			</div>
-			<p>NEWS</p>
-			<h3>別のお知らせのタイトル</h3>
-		</a>
-	</div>
-</section>
 </Layout>
 
 
@@ -268,84 +243,6 @@ const article = {
 	margin-top: 0.6rem;
 	color: #687570;
 	font-size: 0.8rem;
-}
-
-.related {
-	padding: 3rem max(2rem, calc((100% - 1000px) / 2)) 5rem;
-	background: #101413;
-	color: #f4f4f4;
-}
-
-.related-heading {
-	margin-bottom: 2rem;
-	border-bottom: 1px solid #303b38;
-	padding-bottom: 1rem;
-}
-
-.related-heading p {
-	margin: 0;
-	color: #65c9b5;
-	font-size: 0.75rem;
-	letter-spacing: 0.15em;
-}
-
-.related-heading h2 {
-	margin: 0.3rem 0 0;
-	font-size: 1.5rem;
-	font-weight: 700;
-}
-
-.related-list {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1.5rem;
-}
-
-.related-card {
-	color: #f4f4f4;
-	text-decoration: none;
-}
-
-.related-thumbnail {
-	aspect-ratio: 16 / 10;
-	overflow: hidden;
-	background: #1b2421;
-	border: 1px solid #303b38;
-	transition: transform 0.2s;
-}
-
-.related-thumbnail img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.related-card:hover .related-thumbnail {
-	transform: scale(1.02);
-}
-
-.related-card p {
-	margin: 0.8rem 0 0.2rem;
-	color: #65c9b5;
-	font-size: 0.75rem;
-}
-
-.related-card h3 {
-	margin: 0;
-	font-size: 0.95rem;
-	font-weight: 500;
-}
-
-@media (max-width: 700px) {
-	.related {
-		padding: 2rem 1.2rem 3rem;
-	}
-
-	.related-list {
-		grid-template-columns: 1fr;
-		gap: 2rem;
-	}
 }
 
 .share {
