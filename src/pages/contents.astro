@@ -1,17 +1,20 @@
 
 ---
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
 
-const articles = [
-	{ title: 'ここに短編のタイトル', number: '01', date: '2026.11.01', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ title: 'ここにミステリーのタイトル', number: '02', date: '2026.10.25', path: 'sample2', thumbnail: '/images/sample-thumbnail02.jpg' },
-	{ title: 'ここに記事のタイトル', number: '03', date: '2026.10.20', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ title: 'ここに短編のタイトル', number: '04', date: '2026.10.15', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ title: 'ここにミステリーのタイトル', number: '05', date: '2026.10.10', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ title: 'ここに記事のタイトル', number: '06', date: '2026.10.05', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-];
+const entries = await getCollection('contents');
 
+const articles = entries
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+	.map((entry) => ({
+		title: entry.data.title,
+		date: entry.data.date.toISOString().slice(0, 10).replaceAll('-', '.'),
+		path: entry.id,
+		thumbnail: entry.data.thumbnail,
+	}));
 ---
+
 
 <Layout title="CONTENTS | さどぱのデカいつぶやき">
 	<section class="page-heading">
@@ -22,7 +25,7 @@ const articles = [
 
 	<section class="article-grid">
 	{articles.map((article) => (
-		<a href={`/contents/${article.path}`} class="article-card" data-genre={article.genre}>
+		<a href={`/contents/${article.path}/`} class="article-card">
 			<div class="thumbnail">
 	<img src={article.thumbnail} alt={article.title} />
 </div>

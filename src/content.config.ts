@@ -14,4 +14,30 @@ const contents = defineCollection({
   }),
 });
 
-export const collections = { contents };
+const blog = defineCollection({
+  loader: glob({
+    base: './src/content/blog',
+    pattern: '**/*.md',
+  }),
+  schema: z.object({
+    title: z.string(),
+    genre: z.string(),
+    date: z.coerce.date(),
+    thumbnail: z.string(),
+    description: z.string(),
+  }),
+});
+
+const news = defineCollection({
+  loader: glob({
+    base: './src/content/news',
+    pattern: '**/*.md',
+  }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    description: z.string(),
+  }),
+});
+
+export const collections = { contents, blog, news };

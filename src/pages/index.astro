@@ -1,20 +1,34 @@
 
 ---
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
 
-const articles = [
-	{ title: 'ここに短編のタイトル', number: '01', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ title: 'ここにミステリーのタイトル', number: '02', path: 'sample2', thumbnail: '/images/sample-thumbnail02.jpg' },
-	{ title: 'ここに記事のタイトル', number: '03', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ title: 'ここに短編のタイトル', number: '04', path: 'sample', thumbnail: '/images/sample-thumbnail02.jpg' },
-	{ title: 'ここにミステリーのタイトル', number: '05', path: 'sample', thumbnail: '/images/sample-thumbnail.jpg' },
-	{ title: 'ここに記事のタイトル', number: '06', path: 'sample', thumbnail: '/images/sample-thumbnail02.jpg' },
-];
-const newsList = [
-	{ title: 'サイトを公開しました。', date: '2026.11.01', datetime: '2026-11-01', path: 'sample' },
-	{ title: '新しいコンテンツを追加しました。', date: '2026.10.25', datetime: '2026-10-25', path: 'sample' },
-	{ title: 'サイト制作を開始しました。', date: '2026.10.20', datetime: '2026-10-20', path: 'sample' },
-];
+const entries = await getCollection('contents');
+
+const articles = entries
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+	.slice(0, 3)
+	.map((entry) => ({
+		title: entry.data.title,
+		path: entry.id,
+		thumbnail: entry.data.thumbnail,
+	}));
+
+const newsEntries = await getCollection('news');
+
+const newsList = newsEntries
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+	.slice(0, 3)
+	.map((entry) => {
+		const date = entry.data.date.toISOString().slice(0, 10);
+
+		return {
+			title: entry.data.title,
+			date: date.replaceAll('-', '.'),
+			datetime: date,
+			path: entry.id,
+		};
+	});
 ---
 
 <Layout title="さどぱのデカいつぶやき">
@@ -57,7 +71,7 @@ const newsList = [
 
 		<div class="news-list">
 	{newsList.map((news) => (
-		<a href={`/news/${news.path}`} class="news-item">
+		<a href={`/news/${news.path}/`}  class="news-item">
 			<time datetime={news.datetime}>{news.date}</time>
 			<span>{news.title}</span>
 		</a>
