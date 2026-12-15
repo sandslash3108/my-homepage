@@ -2,23 +2,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+
 const links = [
 	{
-		name: 'サイト名 01',
-		description: 'サイトの紹介文が入ります。',
-		url: 'https://example.com',
+		name: 'トラマト',
+		url: 'https://toramutton.me/',
+		icon: 'https://unavatar.io/x/ToraMutton',
 	},
 	{
-		name: 'サイト名 02',
-		description: 'サイトの紹介文が入ります。',
-		url: 'https://example.com',
+		name: '柴犬被り',
+		url: 'https://memo.shibadogcap.com/',
+		icon: 'https://unavatar.io/x/4ba_ba_baba',
 	},
 	{
-		name: 'サイト名 03',
-		description: 'サイトの紹介文が入ります。',
-		url: 'https://example.com',
+		name: 'ThunFasky',
+		url: 'https://thunfasky.com/',
+		icon: 'https://unavatar.io/x/ThunFasky',
 	},
 ];
+
 ---
 
 <Layout title="LINKS | さどぱのデカいつぶやき">
@@ -36,10 +38,11 @@ const links = [
 				rel="noopener noreferrer"
 				class="link-item"
 			>
-				<div class="link-icon">{String(index + 1).padStart(2, '0')}</div>
+				<div class="link-icon">
+	<img src={link.icon} alt={`${link.name}のアイコン`} />
+</div>
 				<div class="link-info">
 					<h2>{link.name}</h2>
-					<p>{link.description}</p>
 				</div>
 				<span class="arrow">↗</span>
 			</a>
@@ -92,18 +95,20 @@ const links = [
 	}
 
 	.link-icon {
-		width: 55px;
-		height: 55px;
-		flex-shrink: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: #1b2421;
-		border: 1px solid #303b38;
-		color: #65c9b5;
-		font-size: 1rem;
-		font-weight: 700;
-	}
+	width: 55px;
+	height: 55px;
+	flex-shrink: 0;
+	overflow: hidden;
+	border-radius: 50%;
+	border: 1px solid #303b38;
+}
+
+.link-icon img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
 
 	.link-info {
 		flex: 1;
