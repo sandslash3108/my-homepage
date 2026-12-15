@@ -11,33 +11,46 @@ import Layout from '../layouts/Layout.astro';
 	</section>
 
 	<section class="about-section">
-		<h2>PROFILE</h2>
-		<div class="profile">
-			<div class="profile-icon">S</div>
-			<div class="profile-info">
-				<p class="profile-name">さどぱ</p>
-				<p>大学生。いろいろなものを作ったり、考えたりしています。</p>
-			</div>
+	<h2>PROFILE</h2>
+	<div class="profile">
+		<div class="profile-icon">
+    <img src="https://unavatar.io/x/toudaiyadon" alt="さどぱのアイコン" />
+</div>
+		<div class="profile-info">
+			<p class="profile-name">さどぱ</p>
+			<p>電気通信大学に通う大学生。</p>
 		</div>
-	</section>
+	</div>
+
+	<ul>
+		<li>好きなゲーム：MOTHER2、都市伝説解体センター、魔法少女ノ魔女裁判、ダンガンロンパシリーズ</li>
+		<li>最近プレイしているゲーム：ダンガンロンパ2、Slay the Spire 2</li>
+		<li>趣味：ポケモンカード、ゲーム、音楽鑑賞、動画鑑賞</li>
+		<li>音楽：有名な曲を中心に、年代やジャンルを問わず幅広く聴いています。</li>
+		<li>得意なこと：アイデア出し</li>
+	</ul>
+</section>
 
 	<section class="about-section">
-		<h2>このサイトについて</h2>
-		<p>
-			短編小説、ミステリー、企画記事など、
-			思いついたことや作ったものを発信する個人サイトです。
-		</p>
-		<p>
-			ジャンルにとらわれず、面白いと思ったことを
-			自分なりの形で発信していきます。
-		</p>
-	</section>
+	<h2>このサイトについて</h2>
+	<p>
+		「さどぱのデカいつぶやき」は、ネタツイのノリを応用して、
+		面白いアイデアを記事にしていこうと思い名付けました。
+	</p>
+	<p>
+		このサイトでは、短編・企画・考察など、思いついたことや興味を持ったことを、
+		ジャンルにとらわれず自分なりの視点で記事にして発信していきます。
+	</p>
+	<p>
+		更新は不定期ですが、月に2〜4回程度を予定しています。
+	</p>
+</section>
 
 	<section class="about-section">
 		<h2>CONTACT</h2>
-		<p>お問い合わせや感想などは、XのDMからお願いします。</p>
+		<p>お問い合わせ等は、XのDMからお願いします。</p>
 		<a
-			href="https://x.com/"
+			href="https://x.com/toudaiyadon"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="contact-link"
@@ -155,9 +168,18 @@ import Layout from '../layouts/Layout.astro';
 		}
 
 		.profile-icon {
-			width: 65px;
-			height: 65px;
-			font-size: 1.5rem;
-		}
+	width: 90px;
+	height: 90px;
+	border-radius: 50%;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.profile-icon img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
 	}
 </style>

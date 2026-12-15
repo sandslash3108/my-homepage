@@ -3,7 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-const entries = await getCollection('blog');
+const entries = await getCollection('blog', ({ id }) => id !== 'sample');
 
 const posts = entries
 	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
@@ -22,17 +22,21 @@ const posts = entries
 		<p class="description">日々の記録や、どこかへ出かけた話。</p>
 	</section>
 
-	<section class="post-grid">
-		{posts.map((post) => (
-			<a href={`/blog/${post.path}/`} class="post-card">
-				<div class="thumbnail">
-	<img src={post.thumbnail} alt={post.title} />
-</div>
-				<h2>{post.title}</h2>
-				<time>{post.date}</time>
-			</a>
-		))}
-	</section>
+		{posts.length > 0 ? (
+		<section class="post-grid">
+			{posts.map((post) => (
+				<a href={`/blog/${post.path}/`} class="post-card">
+					<div class="thumbnail">
+						<img src={post.thumbnail} alt={post.title} />
+					</div>
+					<h2>{post.title}</h2>
+					<time>{post.date}</time>
+				</a>
+			))}
+		</section>
+	) : (
+		<p class="coming-soon">COMING SOON</p>
+	)}
     <nav class="pagination" id="pagination" aria-label="ページ送り">
 </nav>
 </Layout>
@@ -61,6 +65,15 @@ const posts = entries
 		color: #a5afab;
 		font-size: 0.9rem;
 	}
+
+	.coming-soon {
+	padding: 6rem 0;
+	text-align: center;
+	color: #65c9b5;
+	font-size: 1.2rem;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+}
 
 	.post-grid {
 		display: grid;

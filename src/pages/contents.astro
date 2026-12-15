@@ -3,7 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-const entries = await getCollection('contents');
+const entries = await getCollection('contents', ({ id }) => !['sample', 'sample2'].includes(id));
 
 const articles = entries
 	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
@@ -23,17 +23,21 @@ const articles = entries
 		<p class="description">これまでに制作したコンテンツ</p>
 	</section>
 
+	{articles.length > 0 ? (
 	<section class="article-grid">
-	{articles.map((article) => (
-		<a href={`/contents/${article.path}/`} class="article-card">
-			<div class="thumbnail">
-	<img src={article.thumbnail} alt={article.title} />
-</div>
-			<h2>{article.title}</h2>
-			<time>{article.date}</time>
-		</a>
-	))}
-</section>
+		{articles.map((article) => (
+			<a href={`/contents/${article.path}/`} class="article-card">
+				<div class="thumbnail">
+					<img src={article.thumbnail} alt={article.title} />
+				</div>
+				<h2>{article.title}</h2>
+				<time>{article.date}</time>
+			</a>
+		))}
+	</section>
+) : (
+	<p class="coming-soon">COMING SOON</p>
+)}
     <nav class="pagination" id="pagination" aria-label="ページ送り">
 </nav>
 </Layout>
@@ -61,6 +65,15 @@ const articles = entries
 		margin: 0;
 		color: #a5afab;
 		font-size: 0.9rem;
+	}
+
+	.coming-soon {
+	padding: 6rem 0;
+	text-align: center;
+	color: #65c9b5;
+	font-size: 1.2rem;
+	font-weight: 600;
+	letter-spacing: 0.2em;
 	}
 
 	.article-grid {

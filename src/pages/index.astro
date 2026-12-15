@@ -3,7 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-const entries = await getCollection('contents');
+const entries = await getCollection('contents', ({ id }) => !['sample', 'sample2'].includes(id));
 
 const articles = entries
 	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
@@ -48,16 +48,20 @@ const newsList = newsEntries
 			<a href="/contents" class="more-link">もっと見る →</a>
 		</div>
 
-		<div class="article-list">
-	{articles.slice(0, 3).map((article) => (
-		<a href={`/contents/${article.path}`} class="article-card">
-			<div class="thumbnail">
-				<img src={article.thumbnail} alt={article.title} />
+				{articles.length > 0 ? (
+			<div class="article-list">
+				{articles.map((article) => (
+					<a href={`/contents/${article.path}/`} class="article-card">
+						<div class="thumbnail">
+							<img src={article.thumbnail} alt={article.title} />
+						</div>
+						<h3>{article.title}</h3>
+					</a>
+				))}
 			</div>
-			<h3>{article.title}</h3>
-		</a>
-	))}
-</div>
+		) : (
+			<p class="coming-soon">COMING SOON</p>
+		)}
 	</section>
 	
 	<section class="news">
@@ -129,6 +133,14 @@ const newsList = newsEntries
 		letter-spacing: 0.08em;
 	}
 
+	.coming-soon {
+	padding: 3rem 0;
+	text-align: center;
+	color: #65c9b5;
+	font-size: 1.2rem;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+}
 	.article-list {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
