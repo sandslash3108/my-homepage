@@ -35,7 +35,7 @@ const newsList = [
 		</div>
 
 		<div class="article-list">
-	{articles.map((article) => (
+	{articles.slice(0, 3).map((article) => (
 		<a href={`/contents/${article.path}`} class="article-card">
 			<div class="thumbnail">
 				<img src={article.thumbnail} alt={article.title} />
@@ -102,11 +102,11 @@ const newsList = [
 		letter-spacing: 0.15em;
 	}
 
-	.section-heading h2 {
-    margin: 0.2rem 0 0;
-    font-size: 1.8rem;
-    font-weight: 700;
-　　}
+    .section-heading h2 {
+	margin: 0.2rem 0 0;
+	font-size: 1.8rem;
+	font-weight: 700;
+    }
 
 	.more-link {
 		color: #65c9b5;
@@ -116,18 +116,15 @@ const newsList = [
 	}
 
 	.article-list {
-		display: flex;
-		gap: 1.5rem;
-		overflow-x: auto;
-		padding-bottom: 1rem;
-		scrollbar-color: #65c9b5 #1b2421;
-	}
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+}
 
 	.article-card {
-		flex: 0 0 240px;
-		color: #f4f4f4;
-		text-decoration: none;
-	}
+    color: #f4f4f4;
+    text-decoration: none;
+}
 
 	.thumbnail {
 	aspect-ratio: 16 / 10;
@@ -168,9 +165,10 @@ const newsList = [
 			font-size: 1.4rem;
 		}
 
-		.article-card {
-			flex-basis: 200px;
-		}
+		.article-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
 	}
 	
 	.news {
