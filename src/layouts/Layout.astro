@@ -16,6 +16,18 @@ const { title } = Astro.props;
     href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
         />
+				<meta name="description" content="さどぱのデカいつぶやき。短編・企画・考察など、面白いアイデアを形にして発信する個人サイトです。" />
+
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content="短編・企画・考察など、面白いアイデアを形にして発信する個人サイトです。" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://my-homepage.ryou-one-sado.workers.dev/" />
+		<meta property="og:image" content="https://my-homepage.ryou-one-sado.workers.dev/images/main-visual.jpg" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content="短編・企画・考察など、面白いアイデアを形にして発信する個人サイトです。" />
+		<meta name="twitter:image" content="https://my-homepage.ryou-one-sado.workers.dev/images/main-visual.jpg" />
 	</head>
 
 	<body>
