@@ -19,7 +19,11 @@ const date = article.date.toISOString().slice(0, 10);
 const displayDate = date.replaceAll('-', '.');
 ---
 
-<Layout title={`${article.title} | さどぱのデカいつぶやき`}>
+<Layout
+	title={`${article.title} | さどぱのデカいつぶやき`}
+	description={article.description}
+	image={article.thumbnail}
+>
 	<div class="article-page">
 		<article class="article">
 			<nav class="breadcrumb" aria-label="パンくずリスト">

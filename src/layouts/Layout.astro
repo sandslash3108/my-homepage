@@ -1,6 +1,20 @@
 
 ---
-const { title } = Astro.props;
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+}
+
+const {
+	title,
+	description = "さどぱのデカいつぶやき。短編・企画・考察など、面白いアイデアを形にして発信する個人サイトです。",
+	image = "/images/main-visual.jpg",
+} = Astro.props;
+
+const siteUrl = "https://my-homepage.sadopa.workers.dev";
+const ogImage = new URL(image, siteUrl).toString();
+const ogUrl = new URL(Astro.url.pathname, siteUrl).toString();
 ---
 
 <html lang="ja">
@@ -13,36 +27,18 @@ const { title } = Astro.props;
 
 	<link rel="icon" type="image/png" href="/favicon.png" />
 
-	<meta
-		name="description"
-		content="さどぱのデカいつぶやき。短編・企画・考察など、面白いアイデアを形にして発信する個人サイトです。"
-	/>
+	<meta name="description" content={description} />
 
-	<meta property="og:title" content={title} />
-	<meta
-		property="og:description"
-		content="短編・企画・考察など、面白いアイデアを形にして発信する個人サイトです。"
-	/>
-	<meta property="og:type" content="website" />
-	<meta
-		property="og:url"
-		content="https://my-homepage.sadopa.workers.dev/"
-	/>
-	<meta
-		property="og:image"
-		content="https://my-homepage.sadopa.workers.dev/images/main-visual.jpg"
-	/>
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={ogUrl} />
+<meta property="og:image" content={ogImage} />
 
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={title} />
-	<meta
-		name="twitter:description"
-		content="短編・企画・考察など、面白いアイデアを形にして発信する個人サイトです。"
-	/>
-	<meta
-		name="twitter:image"
-		content="https://my-homepage.sadopa.workers.dev/images/main-visual.jpg"
-	/>
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
